@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tủ Trợ AI: ChatGPT vs Gemini vs Claude vs Perplexity | Grace Leung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --dark: #1A2E2A;
+  --dark-alt: #243530;
+  --accent: #E85C2A;
+  --accent-soft: #FFF0EB;
+  --text: #1A1A1A;
+  --muted: #6B7280;
+  --border: #E5E0D8;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Google Sans', 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+}
+.nav-inner {
+  max-width: 1040px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.nav-logo {
+  font-weight: 800; font-size: 14.5px; color: var(--dark);
+  display: flex; align-items: center; gap: 7px;
+}
+.nav-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+.nav-links { display: flex; align-items: center; gap: 24px; list-style: none; font-size: 13px; font-weight: 500; }
+.nav-links a { color: var(--muted); transition: color .15s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { background: var(--accent) !important; color: #fff !important; padding: 7px 16px; border-radius: 100px; font-weight: 600; }
+
+/* ── HERO ── */
+.hero { background: var(--dark); color: #fff; padding: 80px 40px 72px; }
+.hero-inner {
+  max-width: 1040px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 280px; gap: 52px; align-items: start;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid rgba(255,255,255,0.16); border-radius: 100px;
+  padding: 5px 13px; font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.65); margin-bottom: 24px;
+}
+.hero-badge b { color: var(--accent); }
+.hero h1 {
+  font-size: clamp(29px, 3.84vw, 46px); font-weight: 800;
+  line-height: 1.2; letter-spacing: -0.025em; margin-bottom: 20px;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-desc {
+  font-size: 15.5px; line-height: 1.75; color: rgba(255,255,255,0.65);
+  margin-bottom: 32px; max-width: 490px;
+}
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 13px 24px; border-radius: 100px; font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity .15s, transform .15s; border: none; font-family: inherit; }
+.btn:hover { opacity: .87; transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: #fff; }
+/* Hero card */
+.hero-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.11); border-radius: 14px; padding: 24px 20px; }
+.hero-card-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,0.38); margin-bottom: 16px; }
+.hero-card-item { display: flex; align-items: flex-start; gap: 11px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.hero-card-item:last-child { border-bottom: none; padding-bottom: 0; }
+.hero-card-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.hero-card-text strong { display: block; font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+.hero-card-text span { font-size: 11.5px; color: rgba(255,255,255,0.42); line-height: 1.4; }
+
+/* ── SUMMARY ── */
+.summary { background: var(--surface); padding: 40px 40px; border-bottom: 1px solid var(--border); }
+.summary-inner { max-width: 1040px; margin: 0 auto; }
+.summary-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 18px; }
+.summary-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.summary-card { padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); transition: border-color .15s; }
+.summary-card:hover { border-color: var(--accent); }
+.summary-card-name { font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.summary-card p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+/* ── WHO IS ── */
+.who-section { background: var(--bg); padding: 52px 40px; border-bottom: 1px solid var(--border); }
+.who-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: center; }
+.who-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 20px; text-align: center; }
+.who-avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--dark) 0%, #2d5a52 100%); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.who-card-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.who-card-title { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+.who-card-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.who-card-link { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 100px; }
+.who-right h2 { font-size: clamp(22px, 2.64vw, 29px); font-weight: 800; line-height: 1.25; letter-spacing: -.02em; margin-bottom: 14px; color: var(--text); }
+.who-right p { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 10px; }
+.who-right p:last-child { margin-bottom: 0; }
+
+/* ── SECTION BASES ── */
+.section { padding: 72px 40px; }
+.section-light { background: var(--bg); color: var(--text); }
+.section-white { background: var(--surface); color: var(--text); }
+.section-dark { background: var(--dark); color: #fff; }
+.section-dark-alt { background: var(--dark-alt); color: #fff; }
+.section-inner { max-width: 1040px; margin: 0 auto; }
+
+/* Tool tag + heading */
+.tool-tag { display: block; width: fit-content; margin: 0 auto 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 4px 12px; border-radius: 100px; }
+.tag-dark { background: var(--accent); color: #fff; }
+.tag-light { background: var(--accent-soft); color: var(--accent); }
+.section h2 { font-size: clamp(24px, 3.12vw, 36px); font-weight: 800; line-height: 1.2; letter-spacing: -.025em; margin-bottom: 14px; text-align: center; }
+.section-dark h2, .section-dark-alt h2 { color: #fff; }
+.tool-intro { font-size: 14.5px; line-height: 1.78; max-width: 620px; margin: 0 auto 36px; text-align: center; }
+.section-light .tool-intro, .section-white .tool-intro { color: var(--muted); }
+.section-dark .tool-intro, .section-dark-alt .tool-intro { color: rgba(255,255,255,0.65); }
+
+/* Two-column tool layout */
+.tool-body { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
+.use-cases-box { position: sticky; top: 76px; }
+.use-cases-box h3 { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 12px; }
+.use-cases-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.use-cases-box li { font-size: 13px; font-weight: 500; display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.section-dark .use-cases-box li, .section-dark-alt .use-cases-box li { color: rgba(255,255,255,0.75); }
+.section-light .use-cases-box li, .section-white .use-cases-box li { color: var(--text); }
+.use-cases-box li::before { content: '→'; color: var(--accent); font-weight: 700; flex-shrink: 0; font-size: 11px; margin-top: 3px; }
+
+/* Prompts */
+.prompts-section h3 { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 14px; }
+.prompts-list { display: flex; flex-direction: column; gap: 8px; }
+.prompt-item { border-radius: 10px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; transition: transform .15s; }
+.prompt-item:hover { transform: translateX(2px); }
+.section-dark .prompt-item, .section-dark-alt .prompt-item { background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.085); }
+.section-light .prompt-item, .section-white .prompt-item { background: var(--surface); border: 1px solid var(--border); }
+.prompt-num { width: 20px; height: 20px; border-radius: 5px; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.prompt-content strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 3px; line-height: 1.35; }
+.section-dark .prompt-content strong, .section-dark-alt .prompt-content strong { color: #fff; }
+.section-light .prompt-content strong, .section-white .prompt-content strong { color: var(--text); }
+.prompt-content p { font-size: 12.5px; line-height: 1.6; }
+.section-dark .prompt-content p, .section-dark-alt .prompt-content p { color: rgba(255,255,255,0.52); }
+.section-light .prompt-content p, .section-white .prompt-content p { color: var(--muted); }
+
+/* Tool illustration */
+.tool-illustration { display: flex; align-items: center; justify-content: center; border-radius: 14px; overflow: hidden; }
+.tool-illus-inner { width: 100%; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.illus-bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.15); }
+.illus-bar.accent { background: var(--accent); opacity: .7; }
+.illus-bar.short { width: 55%; }
+.illus-bar.med { width: 75%; }
+.illus-row { display: flex; gap: 8px; }
+.illus-cell { flex: 1; height: 32px; border-radius: 6px; background: rgba(255,255,255,0.1); }
+.illus-cell.filled { background: rgba(232,92,42,0.35); }
+
+/* ── FRAMEWORK ── */
+.section-divider { width: 40px; height: 3px; background: var(--accent); border-radius: 2px; margin: 0 auto 18px; }
+.framework-intro { font-size: 15px; color: var(--muted); max-width: 560px; margin-bottom: 36px; line-height: 1.72; }
+.framework-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 40px; }
+.framework-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px; }
+.framework-q { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--accent); margin-bottom: 9px; }
+.framework-card h3 { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+.framework-card p { font-size: 13px; color: var(--muted); line-height: 1.62; margin-bottom: 16px; }
+.framework-answer { display: inline-flex; align-items: center; background: var(--dark); color: #fff; padding: 7px 14px; border-radius: 100px; font-size: 12px; font-weight: 700; }
+
+/* Comparison table */
+.compare-table-wrap { overflow-x: auto; margin-top: 8px; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.compare-table th { background: var(--dark); color: rgba(255,255,255,0.8); padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+.compare-table th:first-child { border-radius: 10px 0 0 0; }
+.compare-table th:last-child { border-radius: 0 10px 0 0; }
+.compare-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:nth-child(even) td { background: var(--bg); }
+.check {
+  color: #1a6b47;
+  font-weight: 700;
+  background: #d1f2e4;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.cross {
+  color: #922b21;
+  font-weight: 700;
+  background: #fde8e8;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.partial {
+  color: #7a5c1e;
+  font-weight: 600;
+  background: #fef3cd;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.tool-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px; background: var(--accent-soft); color: var(--accent); }
+
+/* ── LIMITATIONS ── */
+.limits-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 32px; }
+.limit-card { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 20px 20px; }
+.limit-card-name { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 9px; }
+.limit-card p { font-size: 13px; color: var(--muted); line-height: 1.62; }
+
+/* ── AUTHOR ── */
+.author-section { background: var(--bg); padding: 64px 40px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.author-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+.author-avatar { width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(135deg, var(--dark), #2d5a52); display: flex; align-items: center; justify-content: center; font-size: 34px; flex-shrink: 0; border: 3px solid var(--border); overflow: hidden; }
+.author-name { font-size: 19px; font-weight: 800; color: var(--text); margin-bottom: 3px; letter-spacing: -.01em; }
+.author-handle { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+.author-bio { font-size: 14.5px; color: var(--muted); line-height: 1.72; max-width: 520px; margin-bottom: 16px; }
+.author-links { display: flex; gap: 10px; }
+.author-link { font-size: 12.5px; font-weight: 600; color: var(--dark); border: 1.5px solid var(--border); padding: 6px 14px; border-radius: 100px; transition: all .15s; }
+.author-link:hover { border-color: var(--dark); background: var(--dark); color: #fff; }
+
+/* ── CTA ── */
+.cta-section { background: var(--dark); color: #fff; padding: 72px 40px; text-align: center; }
+.cta-section h2 { font-size: clamp(26px, 3.6vw, 41px); font-weight: 800; margin-bottom: 14px; letter-spacing: -.025em; }
+.cta-section p { font-size: 15.5px; color: rgba(255,255,255,0.62); max-width: 440px; margin: 0 auto 32px; line-height: 1.72; }
+.cta-form { display: flex; gap: 10px; justify-content: center; max-width: 420px; margin: 0 auto; }
+.cta-input { flex: 1; padding: 12px 18px; border-radius: 100px; border: none; font-size: 14px; font-family: inherit; outline: none; color: var(--text); }
+.cta-note { font-size: 12px; color: rgba(255,255,255,0.32); margin-top: 12px; }
+
+/* ── CONTACT ── */
+.contact-section { background: var(--bg); padding: 72px 40px; border-top: 1px solid var(--border); }
+.contact-inner { max-width: 1040px; margin: 0 auto; }
+.contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; }
+.contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, box-shadow .15s; }
+.contact-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(232,92,42,0.08); }
+.contact-card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.contact-card-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.contact-card-title { font-size: 15px; font-weight: 700; color: var(--text); }
+.contact-card-value { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.contact-card a { color: var(--accent); font-weight: 600; word-break: break-all; }
+.contact-card a:hover { text-decoration: underline; }
+.donate-detail { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.donate-detail strong { color: var(--text); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer { background: #0f1c19; color: rgba(255,255,255,0.38); padding: 26px 40px; font-size: 12.5px; }
+.footer-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.footer-logo { font-weight: 800; color: rgba(255,255,255,0.8); font-size: 13.5px; display: flex; align-items: center; gap: 6px; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { color: rgba(255,255,255,0.35); transition: color .15s; }
+.footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 800px) {
+  .hero-inner, .who-inner { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .summary-grid { grid-template-columns: repeat(2,1fr); }
+  .tool-body { grid-template-columns: 1fr; }
+  .use-cases-box { position: static; }
+  .framework-grid { grid-template-columns: 1fr; }
+  .limits-grid { grid-template-columns: 1fr; }
+  .author-inner { grid-template-columns: 1fr; text-align: center; }
+  .author-avatar { margin: 0 auto; }
+  .author-links { justify-content: center; }
+  .cta-form { flex-direction: column; }
+  .nav-links li:not(:last-child) { display: none; }
+  .footer-inner { flex-direction: column; gap: 14px; text-align: center; }
+  .section { padding: 56px 24px; }
+  .hero { padding: 56px 24px 52px; }
+  nav { padding: 0 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="nav-dot"></span>
+      Smart AI User
+    </div>
+    <ul class="nav-links">
+      <li><a href="#chatgpt">ChatGPT</a></li>
+      <li><a href="#gemini">Gemini</a></li>
+      <li><a href="#claude">Claude</a></li>
+      <li><a href="#perplexity">Perplexity</a></li>
+      <li><a href="#framework">Framework</a></li>
+      <li><a href="#contact" class="nav-cta">Liên hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><b>MỚI</b> Cập nhật tháng 4/2026</div>
+      <h1>
+        Cách tôi tăng <em>50% năng suất</em><br>
+        làm việc với "Tứ trụ AI":<br>
+        ChatGPT, Claude, Gemini<br>
+        &amp; Perplexity
+      </h1>
+      <p class="hero-desc">
+        Bạn đang trả tiền cho ChatGPT, Claude và Gemini, nhưng vẫn lãng phí hàng giờ đồng hồ để chuyển đổi giữa chúng, không biết nên dùng cái nào? Tài liệu này là kinh nghiệm thực chiến của tôi — kèm theo các mẫu prompt ứng dụng thực tế.
+      </p>
+      <a href="#who" class="btn btn-primary">Đọc ngay →</a>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Tóm tắt nhanh</div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon" style="background:rgba(16,163,127,.18);">🤖</div>
+        <div class="hero-card-text">
+          <strong>ChatGPT</strong>
+          <span>Tự động hóa &amp; Agent Mode</span>
+        </div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon" style="background:rgba(66,133,244,.18);">✦</div>
+        <div class="hero-card-text">
+          <strong>Gemini</strong>
+          <span>Tài liệu lớn &amp; Google Workspace</span>
+        </div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon" style="background:rgba(204,120,92,.18);">◆</div>
+        <div class="hero-card-text">
+          <strong>Claude</strong>
+          <span>Chiến lược &amp; giọng văn cá nhân</span>
+        </div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon" style="background:rgba(32,178,170,.18);">⊕</div>
+        <div class="hero-card-text">
+          <strong>Perplexity</strong>
+          <span>Nghiên cứu thời gian thực</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUMMARY ── -->
+<div class="summary">
+  <div class="summary-inner">
+    <p class="summary-label">Tóm tắt — Chọn đúng công cụ cho đúng việc</p>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-card-name">ChatGPT</div>
+        <p>Năng suất đa mục đích và tự động hóa dựa trên agent. Hoàn hảo cho brainstorming, code nhẹ và nghiên cứu định kỳ theo lịch.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-name">Gemini</div>
+        <p>Phân tích tài liệu quy mô lớn và tích hợp Google Workspace. Cửa sổ ngữ cảnh 2 triệu token khổng lồ.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-name">Claude</div>
+        <p>Tư duy chiến lược và tạo nội dung theo giọng văn cá nhân. Không có đối thủ trong việc duy trì giọng điệu của bạn.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-name">Perplexity</div>
+        <p>Nghiên cứu thời gian thực với nguồn đã xác minh. Lựa chọn hàng đầu cho kiểm tra thực tế và xu hướng.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WHO IS ── -->
+<section id="who" class="who-section">
+  <div class="who-inner" style="grid-template-columns:1fr; max-width:680px;">
+    <div class="who-right">
+      <h2>Bạn Có Đang Trả Tiền Cho ChatGPT, Claude và Gemini Mà Vẫn Lãng Phí Thời Gian?</h2>
+      <p>
+        Tôi đã dành hàng trăm giờ thử nghiệm chuyên sâu các nền tảng AI phổ biến nhất để xác định công cụ nào phù hợp nhất cho từng loại tác vụ — từ quản lý công việc, sản xuất nội dung đến vận hành hệ thống.
+      </p>
+      <p>
+        Không phải AI nào cũng làm tốt mọi thứ. Dùng đúng công cụ cho đúng việc là điều giúp tôi <strong>cải thiện 50% hiệu suất làm việc</strong> mà không cần trả thêm tiền hay làm thêm giờ.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHATGPT ── -->
+<section id="chatgpt" class="section section-light">
+  <div class="section-inner">
+    <span class="tool-tag tag-light">Phần 1</span>
+    <h2>Tại Sao Dùng ChatGPT Plus? + Prompt Mẫu</h2>
+    <p class="tool-intro">
+      Giới hạn sử dụng rộng rãi của ChatGPT khiến nó lý tưởng cho các tác vụ nhanh, đa dạng trong suốt ngày. Agent Mode là lý do tôi tiếp tục quay lại — nó có thể duyệt web, thực hiện tìm kiếm và hoàn thành tác vụ nhiều bước tự động, ngay cả khi tôi không có mặt.
+    </p>
+    <div class="tool-body">
+      <div class="use-cases-box">
+        <h3>Use Cases</h3>
+        <ul>
+          <li>Agent Mode cho nghiên cứu nặng</li>
+          <li>Brainstorming sáng tạo nhanh</li>
+          <li>Code nhẹ cho Marketer</li>
+          <li>Thu thập thông tin theo lịch</li>
+        </ul>
+      </div>
+      <div class="prompts-section">
+        <h3>Example Prompts</h3>
+        <div class="prompts-list">
+          <div class="prompt-item">
+            <div class="prompt-num">1</div>
+            <div class="prompt-content">
+              <strong>Nghiên cứu Nội dung Kênh (Agent Mode)</strong>
+              <p>Tìm kiếm 6–8 kênh YouTube hàng đầu về chủ đề năng suất, đọc bình luận, xác định điểm đau lặp lại và khoảng trống nội dung. Xuất báo cáo với chiến lược nội dung cụ thể.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">2</div>
+            <div class="prompt-content">
+              <strong>Nghiên cứu Đối tượng trên Reddit (Agent Mode)</strong>
+              <p>Khai thác danh sách câu hỏi Reddit từ subreddit cụ thể — ít nhất 50 câu hỏi trong tháng vừa qua. Xuất báo cáo toàn diện về nhu cầu và thách thức người dùng.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">3</div>
+            <div class="prompt-content">
+              <strong>Phân tích Khoảng trống Nội dung</strong>
+              <p>Nghiên cứu 3 chủ đề xu hướng về "AI Marketing" trong 30 ngày qua, phân tích 10 kết quả hàng đầu. Xuất báo cáo về khoảng trống và đề xuất chiến lược cụ thể.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">4</div>
+            <div class="prompt-content">
+              <strong>Kiểm toán UX Nhanh (Agent Mode)</strong>
+              <p>Kiểm toán website: độ rõ ràng thông điệp, điều hướng, CTA, chất lượng nội dung, luồng người dùng. Xuất 3 vấn đề cần sửa ngay và 5–7 đề xuất cụ thể.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">5</div>
+            <div class="prompt-content">
+              <strong>Nghiên cứu Chuyên sâu Bất kỳ Chủ đề</strong>
+              <p>Nghiên cứu toàn diện: xu hướng thị trường, phản hồi người dùng thực tế từ Reddit/Product Hunt/Twitter. Ưu tiên nguồn gần nhất 6–12 tháng, xuất bản tóm tắt lãnh đạo.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">6</div>
+            <div class="prompt-content">
+              <strong>Lập lịch Theo dõi Xu hướng Định kỳ</strong>
+              <p>Tìm kiếm tin tức AI mới nhất trong 7 ngày qua. Phân tích hàm ý chính cho marketer và lãnh đạo doanh nghiệp. <em style="color:var(--accent)">(Đặt lịch chạy mỗi tuần)</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GEMINI ── -->
+<section id="gemini" class="section section-dark">
+  <div class="section-inner">
+    <span class="tool-tag tag-dark">Phần 2</span>
+    <h2>Tại Sao Dùng Gemini Plus? + Prompt Mẫu</h2>
+    <p class="tool-intro">
+      Công cụ yêu thích khi mọi thứ trở nên LỚN — báo cáo 200 trang, bản ghi cuộc họp một giờ, hay bộ dữ liệu khổng lồ mà các công cụ khác không xử lý được. Với cửa sổ ngữ cảnh 2 triệu token và tích hợp sâu Google Workspace, Gemini là lựa chọn hiển nhiên cho ai đang sống trong hệ sinh thái Google.
+    </p>
+    <div class="tool-body">
+      <div class="use-cases-box">
+        <h3>Use Cases</h3>
+        <ul>
+          <li>Google Workspace nâng cao</li>
+          <li>Phân tích video YouTube</li>
+          <li>Trực quan hóa dữ liệu</li>
+          <li>Tạo B-roll video AI</li>
+          <li>Phân tích tài liệu lớn</li>
+          <li>Nhân bản sáng tạo</li>
+        </ul>
+      </div>
+      <div class="prompts-section">
+        <h3>Example Prompts</h3>
+        <div class="prompts-list">
+          <div class="prompt-item">
+            <div class="prompt-num">1</div>
+            <div class="prompt-content">
+              <strong>Phân tích Dữ liệu + Tạo Dashboard</strong>
+              <p>Từ danh sách truy vấn tìm kiếm thô, trích xuất những truy vấn là câu hỏi (nhận biết bởi từ đề hỏi như 'làm thế nào', 'cái gì', 'tại sao'). Xuất kết quả dạng bảng tính.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">2</div>
+            <div class="prompt-content">
+              <strong>Tạo B-roll Video AI</strong>
+              <p>Từ kịch bản video thực tế, đề xuất ý tưởng text-to-video cho từng phân đoạn với prompt chi tiết cho AI video generator, phù hợp với từng cảnh quay minh họa.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">3</div>
+            <div class="prompt-content">
+              <strong>Hook Video YouTube (3 Kiểu)</strong>
+              <p>Tạo 3 ý tưởng mở đầu: (1) câu hỏi gợi suy nghĩ, (2) số liệu gây sốc, (3) kịch bản mơ ước. Mỗi hook ngắn gọn, thu hút trong 3 giây đầu tiên.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">4</div>
+            <div class="prompt-content">
+              <strong>Phân tích Nội dung Video</strong>
+              <p>Đánh giá hiệu quả phần mở đầu, nhịp độ, sự rõ ràng thông điệp và các yếu tố hình ảnh. Đề xuất 3–5 cải thiện cụ thể để tăng tỷ lệ giữ chân người xem.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">5</div>
+            <div class="prompt-content">
+              <strong>Trích xuất Quy trình Chính (SOP)</strong>
+              <p>Từ bản ghi âm hướng dẫn, tạo tài liệu SOP cho Asana: tiêu đề rõ ràng, mục tiêu một câu, hướng dẫn từng bước đánh số. Định dạng để dễ chia sẻ.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">6</div>
+            <div class="prompt-content">
+              <strong>Insight từ Bản ghi Cuộc gọi Khách hàng</strong>
+              <p>Phân tích bản ghi: thách thức chính, kết quả mong muốn, nhu cầu tức thì, tín hiệu mua hàng. Đề xuất bước follow-up ưu tiên tiếp theo.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">7</div>
+            <div class="prompt-content">
+              <strong>Tóm tắt Hành động từ Cuộc họp</strong>
+              <p>Phân tích bản ghi cuộc họp 1 giờ, trích xuất điểm thảo luận chính, các quyết định đã đưa ra và đầu việc cụ thể cần thực hiện kèm người chịu trách nhiệm.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CLAUDE ── -->
+<section id="claude" class="section section-white">
+  <div class="section-inner">
+    <span class="tool-tag tag-light">Phần 3</span>
+    <h2>Tại Sao Dùng Claude? + Prompt Mẫu</h2>
+    <p class="tool-intro">
+      Tôi dùng Claude nhiều hơn bất kỳ AI nào khác — 90% quy trình của tôi được xây dựng trên Claude. Tính năng Project, gọi công cụ qua MCP và khả năng khớp giọng văn xuất sắc cho phép xây dựng quy trình chuyên biệt mạnh mẽ. Claude cũng không có đối thủ trong việc hiểu sắc thái và duy trì ngữ cảnh xuyên suốt.
+    </p>
+    <div class="tool-body">
+      <div class="use-cases-box">
+        <h3>Use Cases</h3>
+        <ul>
+          <li>Hỗ trợ quyết định chiến lược</li>
+          <li>Nội dung theo giọng văn riêng</li>
+          <li>Tự động hóa quy trình nâng cao</li>
+          <li>Trực quan hóa dữ liệu tương tác</li>
+          <li>Duy trì ngữ cảnh dự án dài</li>
+        </ul>
+      </div>
+      <div class="prompts-section">
+        <h3>Example Prompts</h3>
+        <div class="prompts-list">
+          <div class="prompt-item">
+            <div class="prompt-num">1</div>
+            <div class="prompt-content">
+              <strong>Brainstorming Chiến lược</strong>
+              <p>Chuẩn bị toàn bộ ngữ cảnh kinh doanh, dùng Claude như cộng sự tư duy — thách thức giả định, xác định điểm khác biệt thực sự, cách truyền tải giá trị độc nhất đến đúng phân khúc khách hàng.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">2</div>
+            <div class="prompt-content">
+              <strong>Tìm Công thức Thành công</strong>
+              <p>Phân tích kịch bản video thành công: kỹ thuật kể chuyện, chiến lược hook, nhịp độ và yếu tố cấu trúc nào tạo nên hiệu quả. Gợi ý cách áp dụng vào nội dung của bạn.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">3</div>
+            <div class="prompt-content">
+              <strong>Xây dựng Trực quan hóa Dữ liệu</strong>
+              <p>Phân tích dữ liệu hiệu suất YouTube sau triển khai chiến lược mới. Xác định các quy luật chính và insight quan trọng về mức độ tương tác người xem.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">4</div>
+            <div class="prompt-content">
+              <strong>Phân tích Cảm xúc Bình luận</strong>
+              <p>Từ danh sách bình luận thực tế: phân tích sentiment, xác định chủ đề lặp lại, điểm đau, mong muốn và đề xuất hành động cụ thể cho thương hiệu.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">5</div>
+            <div class="prompt-content">
+              <strong>Xây dựng Style Guide Cá nhân</strong>
+              <p>Phân tích mẫu văn bản của bạn và tạo hướng dẫn phong cách viết toàn diện: cấu trúc câu, từ vựng đặc trưng, tông giọng và kỹ thuật thường dùng.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">6</div>
+            <div class="prompt-content">
+              <strong>Tái Sử dụng Nội dung Đa Kênh</strong>
+              <p>Chuyển đổi kịch bản YouTube thành newsletter email đầy đủ: 3 tùy chọn tiêu đề, hook lôi cuốn, 3–4 phần chính, và góc nhìn mới không có trong video gốc.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PERPLEXITY ── -->
+<section id="perplexity" class="section section-dark-alt">
+  <div class="section-inner">
+    <span class="tool-tag tag-dark">Phần 4</span>
+    <h2>Tại Sao Dùng Perplexity? + Prompt Mẫu</h2>
+    <p class="tool-intro">
+      Perplexity làm một việc tốt hơn bất kỳ AI nào khác: tìm kiếm thời gian thực với trích dẫn. Khi tôi cần thông tin hiện tại — điều gì xảy ra hôm qua, thống kê mới nhất, cập nhật gần đây — Perplexity cung cấp với đường link nguồn thực sự, không bịa đặt.
+    </p>
+    <div class="tool-body">
+      <div class="use-cases-box">
+        <h3>Use Cases</h3>
+        <ul>
+          <li>Thu thập thông tin hiện tại</li>
+          <li>Kiểm tra thực tế</li>
+          <li>Tìm hiểu chủ đề mới nhanh</li>
+          <li>Nghiên cứu phản hồi người dùng</li>
+          <li>Nghiên cứu di động on-the-go</li>
+        </ul>
+      </div>
+      <div class="prompts-section">
+        <h3>Example Prompts</h3>
+        <div class="prompts-list">
+          <div class="prompt-item">
+            <div class="prompt-num">1</div>
+            <div class="prompt-content">
+              <strong>Học Chủ đề Mới (Tìm kiếm Nhanh hoặc Sâu)</strong>
+              <p>Nghiên cứu mọi thứ về một chủ đề cụ thể, cung cấp cái nhìn tổng quan toàn diện bao gồm các khái niệm quan trọng và hiểu biết thực tiễn có thể áp dụng ngay.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">2</div>
+            <div class="prompt-content">
+              <strong>Nghiên cứu Công ty / Khách hàng Tiềm năng</strong>
+              <p>Tổng quan về công ty: mô hình kinh doanh, sản phẩm cốt lõi, thị trường mục tiêu, đối thủ cạnh tranh, tin tức gần đây và sự hiện diện trên các kênh kỹ thuật số chính.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">3</div>
+            <div class="prompt-content">
+              <strong>Nghiên cứu Thị trường &amp; Phản hồi Thời gian Thực</strong>
+              <p>Nghiên cứu năng lực cốt lõi, phản hồi thực tế từ người dùng trên Reddit và diễn đàn, trường hợp sử dụng phổ biến và hạn chế. Tập trung nguồn trong 1 tháng qua.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">4</div>
+            <div class="prompt-content">
+              <strong>Nghiên cứu Xu hướng Ngành</strong>
+              <p>Tìm những bước phát triển AI mới nhất trong 90 ngày qua. Chỉ tìm kiếm từ nguồn uy tín: blog chính thức, trang tin công nghệ và ấn phẩm nghiên cứu có dẫn nguồn.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">5</div>
+            <div class="prompt-content">
+              <strong>Tìm Tài nguyên Học tập</strong>
+              <p>Tìm nguồn học liệu hàng đầu về một chủ đề: podcast kèm gợi ý tập cụ thể, sách trắng ngành, khóa học trực tuyến từ nền tảng uy tín. Ưu tiên tài liệu gần đây đánh giá tốt.</p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-num">6</div>
+            <div class="prompt-content">
+              <strong>Kiểm tra Thực tế</strong>
+              <p>Xác thực một thông tin cụ thể bằng nguồn tin uy tín gần nhất. Bao gồm dữ liệu gốc, cập nhật hoặc đính chính, số liệu hiện tại và link nguồn để đối chiếu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FRAMEWORK ── -->
+<section id="framework" class="section section-light">
+  <div class="section-inner">
+    <div class="section-divider"></div>
+    <h2>Khung 3 Câu Hỏi: Chọn Đúng Công Cụ</h2>
+    <p class="framework-intro">
+      Trước khi dùng bất kỳ AI nào, tôi tự hỏi ba câu này để chọn đúng công cụ và tiết kiệm thời gian. Một khi quen với framework này, quyết định sẽ xảy ra trong dưới 5 giây.
+    </p>
+    <div class="framework-grid">
+      <div class="framework-card">
+        <div class="framework-q">Câu hỏi 1</div>
+        <h3>Tôi có cần thông tin thời gian thực hoặc hiện tại không?</h3>
+        <p>Điều gì xảy ra hôm qua? Thống kê mới nhất? Cập nhật gần đây từ ngành? Nếu câu trả lời là có — không cần suy nghĩ.</p>
+        <span class="framework-answer">→ Dùng Perplexity</span>
+      </div>
+      <div class="framework-card">
+        <div class="framework-q">Câu hỏi 2</div>
+        <h3>Cần tư duy chiến lược, giọng văn riêng, quy trình phức tạp?</h3>
+        <p>Viết theo phong cách cá nhân, phân tích chiến lược sâu, hoặc quy trình cần kết nối công cụ bên ngoài? Đây là lãnh địa của Claude.</p>
+        <span class="framework-answer">→ Dùng Claude</span>
+      </div>
+      <div class="framework-card">
+        <div class="framework-q">Câu hỏi 3</div>
+        <h3>Tác vụ tổng quát hoặc cần AI tự động duyệt web?</h3>
+        <p>Liên quan đến Google/Drive hoặc file lớn → Gemini. Cần Agent tự động thực hiện nhiều bước → ChatGPT là lựa chọn hàng đầu.</p>
+        <span class="framework-answer">→ ChatGPT hoặc Gemini</span>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Tác vụ</th>
+            <th>ChatGPT</th>
+            <th>Gemini</th>
+            <th>Claude</th>
+            <th>Perplexity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nghiên cứu thời gian thực</td>
+            <td class="partial">Một phần</td>
+            <td class="partial">Một phần</td>
+            <td class="cross">✗ Không</td>
+            <td class="check">✓ Tốt nhất</td>
+          </tr>
+          <tr>
+            <td>Tự động hóa nhiều bước (Agent)</td>
+            <td class="check">✓ Tốt nhất</td>
+            <td class="partial">Một phần</td>
+            <td class="partial">Một phần</td>
+            <td class="cross">✗ Không</td>
+          </tr>
+          <tr>
+            <td>Phân tích tài liệu lớn</td>
+            <td class="partial">Một phần</td>
+            <td class="check">✓ Tốt nhất</td>
+            <td class="check">✓ Tốt</td>
+            <td class="cross">✗ Không</td>
+          </tr>
+          <tr>
+            <td>Viết theo giọng văn cá nhân</td>
+            <td class="partial">Một phần</td>
+            <td class="partial">Một phần</td>
+            <td class="check">✓ Tốt nhất</td>
+            <td class="cross">✗ Không</td>
+          </tr>
+          <tr>
+            <td>Tích hợp Google Workspace</td>
+            <td class="cross">✗ Không</td>
+            <td class="check">✓ Tốt nhất</td>
+            <td class="cross">✗ Không</td>
+            <td class="cross">✗ Không</td>
+          </tr>
+          <tr>
+            <td>Brainstorming chiến lược</td>
+            <td class="check">✓ Tốt</td>
+            <td class="partial">Một phần</td>
+            <td class="check">✓ Tốt nhất</td>
+            <td class="cross">✗ Không</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── LIMITATIONS ── -->
+<section class="section section-white">
+  <div class="section-inner">
+    <div class="section-divider"></div>
+    <h2>Hạn Chế Của Từng Công Cụ</h2>
+    <p class="tool-intro">
+      Hiểu được điểm yếu có tầm quan trọng không kém gì hiểu điểm mạnh. Đây là những điều các công cụ làm không tốt — để bạn biết khi nào cần cẩn thận.
+    </p>
+    <div class="limits-grid">
+      <div class="limit-card">
+        <div class="limit-card-name">🤖 &nbsp;ChatGPT</div>
+        <p>Tránh dùng cho thông tin thời gian thực — có thể tự tin đưa ra thống kê lỗi thời. Yếu hơn trong phân tích dữ liệu độ chính xác cao so với các mô hình khác.</p>
+      </div>
+      <div class="limit-card">
+        <div class="limit-card-name">✦ &nbsp;Gemini</div>
+        <p>Kết quả code chi tiết đôi khi không nhất quán. Hỗ trợ tích hợp bên ngoài hệ sinh thái Google còn hạn chế — không lý tưởng cho quy trình bên thứ ba phức tạp.</p>
+      </div>
+      <div class="limit-card">
+        <div class="limit-card-name">◆ &nbsp;Claude</div>
+        <p>Giới hạn sử dụng khắt khe — nhất là giới hạn hàng tuần khiến bạn phải định lượng từng tin nhắn. Không phù hợp cho tác vụ khối lượng lớn, cần tiền xử lý dữ liệu bằng công cụ khác.</p>
+      </div>
+      <div class="limit-card">
+        <div class="limit-card-name">⊕ &nbsp;Perplexity</div>
+        <p>Kém trong tác vụ năng suất chung, công việc sáng tạo hay tự động hóa quy trình. Được tối ưu cho phản hồi dựa trên tìm kiếm, không phải phân tích chiến lược hay viết nội dung phức tạp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="section-divider"></div>
+    <h2 style="font-size:clamp(24px,3.12vw,36px);font-weight:800;letter-spacing:-.025em;margin-bottom:8px;">Liên Hệ Với Tôi</h2>
+    <p style="font-size:15px;color:var(--muted);max-width:500px;line-height:1.7;">Có câu hỏi hoặc muốn hợp tác? Đừng ngại liên hệ — tôi phản hồi trong vòng 24 giờ.</p>
+    <div class="contact-grid">
+
+      <!-- Email -->
+      <div class="contact-card">
+        <div class="contact-card-icon" style="background:#FFF0EB;">📧</div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-title">Gửi email cho tôi</div>
+        <div class="contact-card-value">
+          <a href="mailto:taikhoanaicuanguyen@gmail.com">taikhoanaicuanguyen@gmail.com</a>
+        </div>
+      </div>
+
+      <!-- Instagram -->
+      <div class="contact-card">
+        <div class="contact-card-icon" style="background:#fce4ec;">📸</div>
+        <div class="contact-card-label">Instagram</div>
+        <div class="contact-card-title">Theo dõi tôi</div>
+        <div class="contact-card-value">
+          <a href="https://www.instagram.com/smart.ai.user" target="_blank" rel="noopener">@smart.ai.user</a>
+        </div>
+      </div>
+
+      <!-- TikTok -->
+      <div class="contact-card">
+        <div class="contact-card-icon" style="background:#e8eaf6;">🎵</div>
+        <div class="contact-card-label">TikTok</div>
+        <div class="contact-card-title">Xem video của tôi</div>
+        <div class="contact-card-value">
+          <a href="https://www.tiktok.com/@smart.ai.user" target="_blank" rel="noopener">@smart.ai.user</a>
+        </div>
+      </div>
+
+      <!-- Donate -->
+      <div class="contact-card">
+        <div class="contact-card-icon" style="background:#e8f5e9;">☕</div>
+        <div class="contact-card-label">Ủng hộ tác giả</div>
+        <div class="contact-card-title">Mua cho tôi một ly cà phê</div>
+        <div class="donate-detail">
+          <strong>STK:</strong> 0344.6521.801<br>
+          <strong>Chủ TK:</strong> NGUYEN HOANG PHUC NGUYEN<br>
+          <strong>Ngân hàng:</strong> TPBank
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo"><span style="color:var(--accent);">·</span> Smart AI User</span>
+    <span>© 2026 Grace Leung · Mọi quyền được bảo lưu</span>
+    <div class="footer-links">
+      <a href="#">TikTok</a>
+      <a href="#">YouTube</a>
+      <a href="#">Newsletter</a>
+      <a href="#">Liên hệ</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
